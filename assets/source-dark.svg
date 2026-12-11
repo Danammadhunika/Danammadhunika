@@ -18,7 +18,7 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 <text x="168" y="32" fill="#d4d4d4" font-size="13">madhunika.ts</text>
 <text x="20" y="78" fill="#858585" font-size="14" text-anchor="start">1</text><text x="68" y="78" clip-path="url(#c0)"><tspan fill="#6a9955">/**</tspan></text>
 <text x="20" y="106" fill="#858585" font-size="14" text-anchor="start">2</text><text x="68" y="106" clip-path="url(#c1)"><tspan fill="#6a9955"> * Madhunika Danam</tspan></text>
-<text x="20" y="134" fill="#858585" font-size="14" text-anchor="start">3</text><text x="68" y="134" clip-path="url(#c2)"><tspan fill="#6a9955"> * Building enterprise AI systems: RAG platforms, agentic workflows, and LLM application…</tspan></text>
+<text x="20" y="134" fill="#858585" font-size="14" text-anchor="start">3</text><text x="68" y="134" clip-path="url(#c2)"><tspan fill="#6a9955"> * Building enterprise AI assistants, RAG platforms, and agentic workflows that reduce o…</tspan></text>
 <text x="20" y="162" fill="#858585" font-size="14" text-anchor="start">4</text><text x="68" y="162" clip-path="url(#c3)"><tspan fill="#6a9955"> */</tspan></text>
 <text x="20" y="190" fill="#858585" font-size="14" text-anchor="start">5</text><text x="68" y="190" clip-path="url(#c4)"><tspan fill="#569cd6">export const </tspan><tspan fill="#d4d4d4">madhunika</tspan><tspan fill="#d4d4d4">: </tspan><tspan fill="#4ec9b0">Engineer</tspan><tspan fill="#d4d4d4"> = </tspan><tspan fill="#dcdcaa">hire</tspan><tspan fill="#d4d4d4">(</tspan><tspan fill="#ce9178">&quot;AI/ML Engineer&quot;</tspan><tspan fill="#d4d4d4">);</tspan></text>
 <text x="920" y="190" fill="#858585" font-size="13" text-anchor="end">TypeScript · UTF-8</text>
