@@ -5,42 +5,40 @@
 
 ## ✦ About
 
-I build enterprise-grade AI assistants, RAG platforms, and agentic workflows that solve real business problems. At Northern Trust, I design generative AI systems.
+I build enterprise-grade AI systems that solve real business problems. At Northern Trust, I design RAG platforms, agentic AI workflows, and LLM applications that integrate seamlessly with existing infrastructure. I'm strongest at reducing latency and hallucinations through prompt engineering, context optimization, and retrieval evaluation—turning raw language models into reliable, observable systems that teams trust in production.
 
 ## ✦ Selected work
 
 | Project | What it does | Impact | Stack |
-|---------|-------------|--------|-------|
-| **Enterprise AI Assistants & Copilots** | OpenAI-powered conversational interfaces and AI copilots for business operations | **42%** faster retrieval, **34%** reduced manual effort, **100+** users | OpenAI APIs, LangChain, LangGraph, FastAPI, Pinecone |
-| **RAG Platform** | Semantic search and retrieval over **250k+** enterprise documents with vector embeddings and contextual retrieval | **37%** improved search accuracy | Pinecone, Embedding models, Hybrid search, Python |
-| **Agentic AI Workflows** | Multi-agent systems with function calling, tool integration, and workflow orchestration | **34%** automation of manual processes | LangGraph, AI agents, Tool integration, n8n |
-| **Webex Contact Center Agent Assist** | Real-time call transcript processing for summarization, intent detection, and agent guidance for **4,000+** agents | **34%** latency reduction, **18%** fewer ungrounded responses | Apache Spark, Kafka, FastAPI, vLLM, Triton, Kubernetes |
-| **docwhisper** | Local semantic search over PDFs, Markdown, and text—no cloud, no server, no API key | Offline document intelligence | Python, FAISS, Embeddings |
-| **agentguard** | Capability-based permission engine for LLM agent tool calls with YAML policies and audit logging | Secure agent execution | Python, YAML, Pydantic |
-
-<details><summary>Enterprise AI Assistants & Copilots, in depth</summary>
-
-**The problem**
-Business teams needed faster access to information scattered across enterprise systems, and manual financial calculations were slowing loan analysis. Existing search and decision-making workflows were time-consuming and error-prone.
-
-**The approach**
-I developed OpenAI-powered conversational interfaces using LangChain, LangGraph, and FastAPI, integrated with Pinecone vector search over enterprise knowledge bases. Built an AIO paydown simulator as a chat interface using Python, RAG, and AI agents, allowing users to model loan repayment scenarios conversationally.
-
-**The result**
-Information retrieval time dropped by **42%**, response consistency improved by **31%**, and the paydown simulator serves **100+** end users, eliminating dependency on manual financial calculations.
-
-</details>
+|---------|------------|--------|-------|
+| **Webex Contact Center Agent Assist** | Real-time call transcript processing delivering summarization, intent detection, and contextual guidance to 4,000+ agents | Reduced p95 latency **34%** (920→610ms); caught **12+ regressions** before production through offline evaluation | vLLM, Triton, Kubernetes, pgvector, Redis, Python, FastAPI |
+| **Northern Trust AI Copilot & RAG** | Enterprise semantic search and agentic workflows over 250,000+ documents; AIO paydown simulator serving 100+ users | Improved retrieval accuracy **37%**; reduced information access time **42%**; automated business processes, cutting manual effort **34%** | LangChain, LangGraph, FastAPI, Pinecone, OpenAI APIs, Python |
+| **docwhisper** | Local semantic search over PDFs, Markdown, and text—no cloud, no server, no API key | Enables teams to index and query private documents offline | Python, embeddings, FAISS |
+| **agentguard** | Capability-based permission engine for LLM agent tool calls with YAML policies, taint tracking, and audit logs | Secures agent autonomy through fine-grained access control and compliance auditing | Python, YAML, OpenAI-compatible APIs |
 
 <details><summary>Webex Contact Center Agent Assist, in depth</summary>
 
 **The problem**
-Contact center agents needed real-time guidance during calls, but processing streaming transcripts at scale while maintaining low latency and high accuracy was challenging. Inference latency and ungrounded responses were limiting adoption.
+Agents needed real-time guidance during calls, but inference latency of **920ms p95** made responses feel sluggish. Retrieval also pulled too much context, introducing noise and hallucinations. The system processed **2.5M events daily** and had to stay accurate under bursty call volume.
 
 **The approach**
-I engineered distributed Python and FastAPI services processing **2.5M** conversation events daily using Apache Spark and Kafka.
+Enabled vLLM prefix caching and continuous batching to reduce inference time. Added Triton dynamic batching for embeddings and reranking. Evaluated retrieval quality across **1,500+ labeled scenarios** and reduced context from eight chunks to four without losing recall. Built offline evaluation pipelines to gate model, prompt, and retrieval changes before release. Deployed vLLM and Triton on Kubernetes GPU pools with autoscaling on queue depth and KV cache utilization.
 
 **The result**
-Latency dropped **34%**, ungrounded responses fell by **18%**, and the system reliably served **4,000+** agents across **25+** enterprise tenants while catching **12+** regressions before production.
+Reduced p95 latency **34%** to **610ms**. Caught **12+ regressions** before production. Designed agent guidance retrieval using pgvector HNSW search, cross-encoder reranking, and per-tenant Redis semantic cache (22% hit rate), reducing ungrounded responses **18%**.
+
+</details>
+
+<details><summary>Northern Trust AI Copilot & RAG, in depth</summary>
+
+**The problem**
+Business teams needed fast access to information scattered across **250,000+ enterprise documents**. Manual retrieval was slow and error-prone. Building agentic workflows required safe tool integration and observability to catch quality issues early.
+
+**The approach**
+Built RAG platforms using vector embeddings, semantic search, and contextual retrieval with Pinecone. Designed agentic AI workflows leveraging function calling, tool integration, and workflow orchestration with LangChain and LangGraph. Implemented prompt and context engineering frameworks to improve LLM response quality. Established AI observability and evaluation frameworks measuring retrieval effectiveness, response quality, latency, and system reliability.
+
+**The result**
+Improved search accuracy **37%**. Reduced information retrieval time **42%** across business operations. Launched AIO paydown simulator as a chat interface serving **100+ end users** to model loan repayment scenarios conversationally. Increased response consistency **31%** while minimizing hallucinations. Reduced workflow completion time **29%** through FastAPI microservices integration. Lowered response latency **36%** and reduced token consumption costs. Reduced recurring operational issues **27%** through observability.
 
 </details>
 
@@ -48,8 +46,8 @@ Latency dropped **34%**, ungrounded responses fell by **18%**, and the system re
 
 | Period | Role | Company | Highlights |
 |--------|------|---------|-----------|
-| *Feb 2025 – Present* | AI Engineer | Northern Trust | Reduced retrieval time by **42%**, built RAG platforms indexing **250k+** documents with **37%** improved accuracy, designed agentic workflows automating **34%** of manual effort, and launched paydown simulator serving **100+** users. |
-| *Jan 2022 – Jun 2023* | AI/ML Engineer | Hexaware Technology | Optimized inference latency by **34%** (920ms → 610ms), built evaluation pipelines catching **12+** regressions across **1,500+** scenarios, reduced ungrounded responses by **18%**, and processed **2.5M** conversation events daily for **4,000+** agents. |
+| *Feb 2025 – Present* | AI Engineer | Northern Trust | Built RAG platforms processing **250,000+** documents; reduced information retrieval time **42%**; launched AIO paydown simulator serving **100+ users**; automated business processes, cutting manual effort **34%**. |
+| *Jan 2022 – Jun 2023* | AI/ML Engineer | Hexaware Technology | Engineered distributed services processing **2.5M** conversation events daily; reduced p95 inference latency **34%** (920→610ms); built evaluation pipelines catching **12+ regressions** before production; designed semantic search reducing ungrounded responses **18%**. |
 
 ## ✦ Credentials
 
@@ -74,3 +72,4 @@ Latency dropped **34%**, ungrounded responses fell by **18%**, and the system re
 - [stalefact](https://github.com/Danammadhunika/stalefact) — A Python evaluation toolkit for researchers and claims teams comparing LLM conversation-memory strategies on fact retention and stale answers in synthetic…
 - [asofrag](https://github.com/Danammadhunika/asofrag) — A Python RAG tool for HR teams that answers handbook questions using the policy clauses in force on a specified date and validates citations.
 - [endstate](https://github.com/Danammadhunika/endstate) — A deterministic evaluation harness for teams testing travel-rebooking agents against booking outcomes, fare-rule violations, and repeated-trial reliability.
+- [clauseanchor](https://github.com/Danammadhunika/clauseanchor) — A Python tool for in-house legal teams that reviews contracts against a negotiation playbook and reports only findings anchored to verifiable text.
