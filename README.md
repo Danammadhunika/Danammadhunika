@@ -1,72 +1,100 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg" />
-  <img src="./assets/bento-light.svg" alt="Madhunika Danam: AI/ML Engineer" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/source-dark.svg" />
+  <img src="./assets/source-light.svg" alt="Madhunika Danam: AI/ML Engineer" width="100%" />
 </picture>
 
-## ✦ About
+I build enterprise-grade AI systems that solve real business problems. Over three years, I've shipped generative AI platforms, retrieval-augmented generation systems processing hundreds of thousands of documents, and agentic workflows that automate critical operations. I work across the full stack—from prompt and context engineering to vector retrieval, inference optimization, and cloud-native deployment—turning LLM capability into measurable impact: faster information access, reduced manual effort, and lower operational costs.
 
-I build generative AI systems and LLM platforms for enterprise. At Northern Trust, I ship RAG pipelines, agentic AI workflows, and semantic search solutions that handle hundreds of thousands of documents and serve thousands of users.
+```ts
+const madhunika: Engineer = {
+  name: "Madhunika Danam",
+  role: "AI/ML Engineer",
+  company: "Northern Trust",
+  location: "USA",
+  yearsShipping: 4,
+  languages: ["Python", "SQL", "Java", "Go", "Bash", "Jupyter Notebook"],
+  stack: ["FastAPI", "Flask", "LangChain", "LangGraph", "MLflow", "Kubeflow", "Airflow", "AWS Step Functions"],
+  focus: "Generative AI, LLM platforms, agentic workflows, and enterprise RAG at Northern Trust",
+  career: [
+    { at: "Northern Trust", role: "AI Engineer", when: "Feb 2025 – Present" },
+    { at: "Hexaware Technology", role: "AI/ML Engineer", when: "Jan 2022" },
+  ],
+  education: "M.S. in Computer Science and Information Technology, Sacred Heart University",
+};
+```
 
-## ✦ Selected work
+## `projects.map(explain)`
 
-| Project | What it does | Impact | Stack |
-|---------|-------------|--------|-------|
-| Webex Contact Center Agent Assist | Real-time call transcript analysis for 4,000+ agents: summarization, intent detection, topic classification, and contextual guidance | Processed **2.5M** daily events; reduced p95 latency **34%**; caught **12+** regressions before production | PySpark, Kafka, FastAPI, vLLM, Triton, Kubernetes, pgvector, Redis |
-| Northern Trust AI Copilot & RAG Platform | Enterprise-grade AI assistants and semantic search over **250k+** documents with vector embeddings, hybrid search, and knowledge retrieval | **42%** faster information retrieval; **37%** improved search accuracy; **100+** end users | OpenAI APIs, LangChain, LangGraph, FastAPI, Pinecone, Python |
-| AI Job Search & Application Agent | Automated workflow retrieving job postings, evaluating fit against resume, and generating application content | Built centralized tracking with **100+** automated tests | Python, Claude API, Adzuna API, SQLAlchemy, SQLite, Pydantic, PyTest |
-| AI-Powered Resume Analyzer | Document processing pipeline comparing resumes to job descriptions with ATS match scores and improvement recommendations | Structured prompt workflows for consistent analysis from upload through recommendations | Python, FastAPI, Claude API, Pydantic, pdfplumber |
+<details>
+<summary><code>docwhisper()</code> Local semantic search over your documents, no cloud required</summary>
 
-<details><summary>Webex Contact Center Agent Assist, in depth</summary>
-
-**The problem**
-Agents needed real-time guidance during calls: summaries of conversation flow, detected customer intent, topic classification, and next-best actions. The platform had to process streaming transcripts at scale—**2.5M** events daily across 25+ enterprise tenants.
-
-**The approach**
-I designed distributed Python and FastAPI services to handle call volume reliably. I reduced inference latency from 920ms to 610ms (**34%**) using vLLM, Triton, and context optimization. I built offline and online evaluation pipelines scoring groundedness, summarization quality, and retrieval relevance across **1,500+** labeled scenarios.
-
-**The result**
-The system caught **12+** regressions before production. I designed agent guidance retrieval using pgvector HNSW search, a cross-encoder reranker, and per-tenant Redis semantic cache with a **22%** hit rate, reducing ungrounded responses by **18%**. Deployed vLLM and Triton Inference Server on Kubernetes GPU node pools.
-
-</details>
-
-<details><summary>Northern Trust AI Copilot & RAG Platform, in depth</summary>
-
-**The problem**
-Enterprise teams needed conversational access to business-critical information scattered across **250k+** documents.
-
-**The approach**
-I built RAG platforms using vector embeddings, semantic search, and contextual retrieval with Pinecone. I implemented prompt and context engineering frameworks, increasing response consistency by **31%**. I designed agentic AI workflows using LangChain, LangGraph, function calling, and tool integration. I launched an AIO paydown simulator as a chat interface serving **100+** end users.
-
-**The result**
-Information retrieval time dropped **42%**. Search accuracy improved **37%**. I integrated AI applications with enterprise systems through FastAPI microservices and REST APIs, reducing workflow completion time by **29%**. I optimized vector retrieval pipelines and prompt execution, lowering response latency by **36%** and reducing token consumption costs. Established AI observability and evaluation frameworks, reducing recurring operational issues by **27%**.
+Index PDFs, Markdown, and text files, then search and query them in plain English entirely offline. No server, no API key, no external dependencies.
 
 </details>
 
-## ✦ Experience
+<details>
+<summary><code>keeper()</code> Kubernetes operator for application-consistent PVC backups</summary>
 
-| Period | Role | Company | Highlights |
-|--------|------|---------|-----------|
-| *Feb 2025 – Present* | AI Engineer | Northern Trust | Built RAG platforms processing **250k+** documents with **37%** improved search accuracy; designed agentic workflows automating business processes and reducing manual effort **34%**; optimized inference reducing latency **36%** and token costs. |
-| *Jan 2022 – Jun 2023* | AI/ML Engineer | Hexaware Technology | Engineered services processing **2.5M** daily conversation events for Webex Contact Center; reduced p95 latency **34%** to 610ms via vLLM and Triton optimization; built evaluation pipelines catching **12+** regressions before production. |
+A Go-based operator orchestrating scheduled backups of Kubernetes persistent volumes with CSI snapshots and file-copy drivers, retention policies, S3 storage, and restore workflows.
 
-## ✦ Credentials
+</details>
 
-- **M.S. Computer Science and Information Technology**, Sacred Heart University, Dec 2024
-- **B.Sc. Mathematics, Statistics and Computer Science**, Osmania University, July 2023
+<details>
+<summary><code>minirun()</code> OCI container runtime from scratch in Go</summary>
 
-## ✦ Toolbox
+A minimal Linux container runtime built with namespaces, cgroup v2, overlayfs, pivot_root, capabilities, and a self-written seccomp BPF compiler. Implements the OCI runtime spec without external dependencies.
+
+</details>
+
+<details>
+<summary><code>swimring()</code> SWIM gossip membership protocol with consistent hashing</summary>
+
+A from-scratch Go implementation of SWIM with Lifeguard, a consistent-hash ring, and quorum-replicated cache. Runs over UDP or a deterministic network simulator for testing failure scenarios.
+
+</details>
+
+<details>
+<summary><code>purgedcv()</code> Walk-forward cross-validation that detects data leakage in time series</summary>
+
+Purged and embargoed cross-validation for time series models that quantifies how much backtested skill came from leakage, using a known-zero-signal control series.
+
+</details>
+
+<details>
+<summary><code>ecommerceRevenueIntelligence()</code> Transaction analysis across 38 countries</summary>
+
+Analyzed **541,909** transactions to evaluate revenue trends, geographic performance, and customer behavior. Identified **89.9%** UK revenue concentration and **4.8×** higher average order value in Netherlands, translating findings into business recommendations.
+
+- **Stack:** Python, SQL, SQLite, Pandas, Matplotlib, Seaborn
+
+</details>
+
+## `CHANGELOG.md`
+
+### v2.0 · Northern Trust
+*Feb 2025 – Present*
+
+**Shipped** enterprise AI assistants and AI Copilot solutions using OpenAI APIs, LangChain, LangGraph, and FastAPI, reducing information retrieval time by **42%** across business operations. **Shipped** RAG platforms processing **250,000+** enterprise documents with vector embeddings and semantic search, improving search accuracy by **37%**. **Shipped** agentic AI workflows with function calling and tool integration, automating critical processes and reducing manual effort by **34%**. **Shipped** AIO paydown simulator as a chat interface using Python, RAG, AI agents, and n8n, serving **100+** end users. **Improved** LLM response quality through prompt and context engineering, increasing consistency by **31%** while minimizing hallucinations. **Improved** vector retrieval and inference performance, lowering response latency by **36%** and reducing token costs. **Added** AI observability and evaluation frameworks measuring retrieval effectiveness, response quality, and system reliability, reducing operational issues by **27%**.
+
+### v1.0 · Hexaware Technology
+*Jan 2022 – June 2023*
+
+**Shipped** backend and AI services for Webex Contact Center agent assist, converting streaming call transcripts into summarization, intent detection, and contextual guidance for **4,000+** agents across **25+** enterprise tenants processing **2.5M** events daily. **Improved** p95 inference latency from **920 ms** to **610 ms** (**34%**) by enabling vLLM prefix caching, tuning continuous batching, adding Triton dynamic batching for embedding and reranking, and trimming retrieved context from eight chunks to four after evaluation confirmed retrieval recall held. **Shipped** offline and online evaluation pipelines gating model and retrieval changes, catching **12+** regressions before production across **1,500+** labeled scenarios. **Improved** agent guidance retrieval using pgvector HNSW search with cross-encoder reranking and Redis semantic cache (**22%** hit rate), reducing ungrounded responses by **18%**. **Shipped** vLLM and Triton Inference Server on Kubernetes GPU pools with autoscaling and alerting on latency, retrieval failures, and consumer lag.
+
+## `npm ls --depth=0`
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=py,java,go,bash,css,js,fastapi,flask,githubactions,jenkins,docker,kubernetes,git,linux,aws,azure&theme=dark&perline=8" alt="py, java, go, bash, css, js, fastapi, flask, githubactions, jenkins, docker, kubernetes, git, linux, aws, azure" />
 </p>
 
-<p align="center"><a href="mailto:madhunika.danam@belvionus.com"><b>Email</b></a> &nbsp;·&nbsp; <a href="https://github.com/Danammadhunika"><b>GitHub</b></a></p>
+## `contact()`
 
-## ✦ Projects
+[`email`](mailto:madhunika.danam@belvionus.com) · [`github`](https://github.com/Danammadhunika)
+
+## Projects
 
 - [purgedcv](https://github.com/Danammadhunika/purgedcv) — Purged, embargoed walk-forward cross-validation for time series that reports how much of a model's backtested skill was leakage, using a known-zero-signal…
 - [docwhisper](https://github.com/Danammadhunika/docwhisper) — Local semantic search over your own documents. Index a folder of PDFs / Markdown / text, search it in plain English, ask it questions — no cloud, no server, no…
 - [keeper](https://github.com/Danammadhunika/keeper) — A Kubernetes operator in Go for scheduled, application-consistent backups of PVC workloads, with CSI snapshot and file-copy drivers, retention policies, S3…
-- [metricdiff](https://github.com/Danammadhunika/metricdiff) — Diff two snapshots of your metrics and fail the build when something moves too much.
 - [swimring](https://github.com/Danammadhunika/swimring) — A from-scratch Go implementation of SWIM gossip membership with Lifeguard, a consistent-hash ring and a quorum-replicated cache, runnable over UDP or a…
 - [minirun](https://github.com/Danammadhunika/minirun) — A minimal OCI-style Linux container runtime in Go that builds containers from namespaces, cgroup v2, overlayfs, pivot_root, capabilities and a self-written…
