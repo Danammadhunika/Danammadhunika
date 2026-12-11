@@ -1,117 +1,68 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/source-dark.svg" />
-  <img src="./assets/source-light.svg" alt="Madhunika Danam: AI/ML Engineer" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg" />
+  <img src="./assets/bento-light.svg" alt="Madhunika Danam: AI/ML Engineer" width="100%" />
 </picture>
 
-I build production AI systems that solve real enterprise problems. Over three years, I've shipped generative AI platforms, RAG systems processing hundreds of thousands of documents, and agentic workflows that automate critical business processes. I work across the full stack—from prompt engineering and retrieval optimization to inference serving, observability, and cost reduction—turning LLM capability into measurable business impact.
+## ✦ About
 
-```ts
-const madhunika: Engineer = {
-  name: "Madhunika Danam",
-  role: "AI/ML Engineer",
-  company: "Northern Trust",
-  location: "USA",
-  yearsShipping: 4,
-  languages: ["Python", "SQL", "Java", "Go", "Bash", "Jupyter Notebook"],
-  stack: ["FastAPI", "Flask", "LangChain", "LangGraph", "MLflow", "Kubeflow", "Airflow", "AWS Step Functions"],
-  focus: "Generative AI, LLM platforms, and AI agents at Northern Trust",
-  career: [
-    { at: "Northern Trust", role: "AI Engineer", when: "Feb 2025 – Present" },
-    { at: "Hexaware Technology", role: "AI/ML Engineer", when: "Jan 2022" },
-  ],
-  education: "M.S. in Computer Science and Information Technology, Sacred Heart University",
-};
-```
+I build enterprise-grade AI systems that solve real business problems. At Northern Trust, I design RAG platforms, agentic AI workflows, and LLM copilots that reduce manual effort and accelerate decision-making. My focus is on retrieval accuracy, inference performance, and production reliability—shipping systems that work at scale with measurable impact. I'm strongest at end-to-end AI application architecture, from prompt and context engineering through vector retrieval optimization, observability, and cost control.
 
-## `projects.map(explain)`
+## ✦ Selected work
 
-<details>
-<summary><code>docwhisper()</code> Local semantic search over your own documents</summary>
+| Project | What it does | Impact | Stack |
+|---------|-------------|--------|-------|
+| **Enterprise AI Copilot Platform** | Conversational AI assistants and copilots for business operations | **42%** faster information retrieval; **37%** improved search accuracy | OpenAI APIs, LangChain, LangGraph, FastAPI, Pinecone |
+| **RAG Document Intelligence** | Semantic search and retrieval over 250k+ enterprise documents | **37%** higher accuracy; **36%** lower latency | Pinecone, Embedding models, Hybrid search, Semantic retrieval |
+| **Agentic AI Workflow Engine** | Multi-agent systems with function calling and tool orchestration | **34%** reduction in manual effort; **29%** faster workflow completion | LangGraph, AI agents, Function calling, Tool integration |
+| **Webex Contact Center Agent Assist** | Real-time call transcription, summarization, intent detection, and agent guidance | Served **4,000+** agents across **25+** enterprise tenants; **34%** latency reduction | vLLM, Triton, Kafka, PySpark, Kubernetes, pgvector |
 
-Index a folder of PDFs, Markdown, or text files and search them in plain English with no cloud, server, or API key required.
+<details><summary>Enterprise AI Copilot Platform, in depth</summary>
+
+**The problem**
+Enterprise teams needed faster access to business-critical information scattered across documents, systems, and knowledge bases. Manual information retrieval and repetitive queries consumed significant time; search accuracy was inconsistent.
+
+**The approach**
+Built a RAG platform processing **250,000+** documents with vector embeddings, semantic search, and contextual retrieval. Implemented prompt and context engineering frameworks to improve LLM response quality. Designed FastAPI microservices for enterprise system integration. Established AI observability frameworks measuring retrieval effectiveness and response quality.
+
+**The result**
+Reduced information retrieval time by **42%**. Improved search accuracy by **37%** through hybrid search and embedding optimization. Increased response consistency by **31%** while minimizing hallucinations. Lowered response latency by **36%** and reduced token consumption costs through pipeline optimization. Deployed AIO paydown simulator as chat interface serving **100+** end users.
 
 </details>
 
-<details>
-<summary><code>agentguard()</code> Permission engine for LLM agent tool calls</summary>
+<details><summary>Webex Contact Center Agent Assist, in depth</summary>
 
-Capability-based access control for agents with YAML policies, argument constraints, taint tracking, human approvals, and a hash-chained audit log. Prevents unauthorized or dangerous tool execution.
+**The problem**
+Contact center agents needed real-time guidance during calls: summarization of ongoing conversations, intent detection, topic classification, and contextual recommendations. Inference latency was high (**920ms p95**), and ungrounded responses undermined agent confidence.
 
-</details>
+**The approach**
+Engineered distributed Python and FastAPI services processing **2.5M** conversation events daily with idempotent handlers, bounded retries, and backpressure. Deployed vLLM with prefix caching and Triton dynamic batching for embeddings and reranking. Built offline evaluation pipelines gating model and retrieval changes across **1,500+** labeled scenarios. Designed agent guidance retrieval using pgvector HNSW search over approved knowledge with cross-encoder reranking and Redis semantic cache (**22%** hit rate).
 
-<details>
-<summary><code>modelcanary()</code> Progressive delivery for ML models</summary>
-
-A FastAPI gateway serving ONNX models in shadow then canary, with sequential statistical tests deciding automatic promotion or rollback.
-
-</details>
-
-<details>
-<summary><code>judgeaudit()</code> Audit LLM judges for bias and agreement</summary>
-
-Analyzes LLM judges for systematic bias and human-label agreement, then recalculates release win rates with answer lengths equalized.
+**The result**
+Reduced p95 inference latency from **920ms to 610ms** (**34%** improvement) through prefix caching, continuous batching tuning, and context trimming validated by retrieval evaluation. Caught **12+** regressions before production through offline evaluation. Reduced ungrounded responses by **18%** using reranked retrieval and knowledge constraints. Deployed vLLM and Triton on Kubernetes GPU pools with autoscaling and comprehensive alerting.
 
 </details>
 
-<details>
-<summary><code>manifestfix()</code> Extract and repair freight manifest data</summary>
+## ✦ Experience
 
-Uses an LLM to extract manifest data from documents, validates it against business rules, and repairs violations before human review.
+| Period | Role | Company | Highlights |
+|--------|------|---------|-----------|
+| *Feb 2025 – Present* | AI Engineer | Northern Trust | Built RAG platforms processing **250,000+** documents; reduced retrieval time by **42%** and latency by **36%**; launched AIO simulator serving **100+** users. |
+| *Jan 2022 – Jun 2023* | AI/ML Engineer | Hexaware Technology | Engineered services processing **2.5M** daily events for Webex Contact Center; reduced p95 latency **34%**; caught **12+** regressions through evaluation pipelines. |
 
-</details>
+## ✦ Credentials
 
-<details>
-<summary><code>stalefact()</code> Evaluate LLM conversation-memory strategies</summary>
+- **M.S. Computer Science and Information Technology**, Sacred Heart University, Dec 2024
+- **B.Sc. Mathematics, Statistics and Computer Science**, Osmania University, July 2023
 
-A Python evaluation toolkit comparing how different conversation-memory approaches retain facts and avoid stale answers in synthetic insurance claims scenarios.
-
-</details>
-
-## `CHANGELOG.md`
-
-### v2.0 · Northern Trust
-*Feb 2025 – Present*
-
-**Shipped** enterprise-grade AI assistants and AI Copilot solutions using OpenAI APIs, LangChain, LangGraph, and FastAPI, reducing information retrieval time by **42%** across business operations.
-
-**Built** RAG platforms processing **250,000+** enterprise documents with vector embeddings, semantic search, and contextual retrieval, improving search accuracy by **37%**.
-
-**Designed** agentic AI workflows with AI agents, function calling, and tool integration, automating critical processes and reducing manual effort by **34%**.
-
-**Launched** an AIO paydown simulator chat interface using Python, RAG, and AI agents, serving **100+** end users.
-
-**Implemented** prompt and context engineering frameworks improving LLM response consistency by **31%** while minimizing hallucinations.
-
-**Optimized** vector retrieval and inference performance, lowering response latency by **36%** and reducing token consumption costs.
-
-**Established** AI observability and evaluation frameworks measuring retrieval effectiveness, response quality, and system reliability, reducing recurring operational issues by **27%**.
-
-### v1.0 · Hexaware Technology
-*Jan 2022 – June 2023*
-
-**Built** backend and AI services for the Webex Contact Center agent assist platform, converting streaming call transcripts into summarization, intent detection, topic classification, and contextual guidance for **4,000+** agents across **25+** enterprise tenants.
-
-**Engineered** distributed Python and FastAPI services processing **2.5M** conversation and workflow events daily with idempotent handlers, bounded retries, and backpressure.
-
-**Reduced** p95 inference latency from **920 ms to 610 ms** (**34%**).
-
-**Built** offline and online evaluation pipelines catching **12+** regressions before production across **1,500+** labeled scenarios.
-
-**Designed** agent guidance retrieval using pgvector HNSW search, cross-encoder reranking, and per-tenant Redis semantic cache with **22%** hit rate, reducing ungrounded responses by **18%**.
-
-**Deployed** vLLM and Triton Inference Server on Kubernetes GPU node pools with autoscaling and comprehensive alerting on latency, retrieval failures, and consumer lag.
-
-## `npm ls --depth=0`
+## ✦ Toolbox
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=py,java,go,bash,css,js,powershell,fastapi,flask,githubactions,jenkins,docker,kubernetes,git,linux,aws&theme=dark&perline=8" alt="py, java, go, bash, css, js, powershell, fastapi, flask, githubactions, jenkins, docker, kubernetes, git, linux, aws" />
 </p>
 
-## `contact()`
+<p align="center"><a href="mailto:madhunika.danam@belvionus.com"><b>Email</b></a> &nbsp;·&nbsp; <a href="https://github.com/Danammadhunika"><b>GitHub</b></a></p>
 
-[`email`](mailto:madhunika.danam@belvionus.com) · [`github`](https://github.com/Danammadhunika)
-
-## Projects
+## ✦ Projects
 
 - [docwhisper](https://github.com/Danammadhunika/docwhisper) — Local semantic search over your own documents. Index a folder of PDFs / Markdown / text, search it in plain English, ask it questions — no cloud, no server, no…
 - [judgeaudit](https://github.com/Danammadhunika/judgeaudit) — A Python tool for ML teams that audits LLM judges for bias and human-label agreement, then recalculates release win rates with answer lengths equalised.
@@ -119,3 +70,4 @@ A Python evaluation toolkit comparing how different conversation-memory approach
 - [modelcanary](https://github.com/Danammadhunika/modelcanary) — Progressive delivery for ML models: a FastAPI gateway serving ONNX models in shadow then canary, with sequential tests deciding automatic promotion or rollback.
 - [manifestfix](https://github.com/Danammadhunika/manifestfix) — A Python tool for freight forwarders that extracts manifest data with an LLM, validates it, and repairs rule violations before review.
 - [stalefact](https://github.com/Danammadhunika/stalefact) — A Python evaluation toolkit for researchers and claims teams comparing LLM conversation-memory strategies on fact retention and stale answers in synthetic…
+- [asofrag](https://github.com/Danammadhunika/asofrag) — A Python RAG tool for HR teams that answers handbook questions using the policy clauses in force on a specified date and validates citations.
