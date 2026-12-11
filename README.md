@@ -3,7 +3,7 @@
   <img src="./assets/source-light.svg" alt="Madhunika Danam: AI/ML Engineer" width="100%" />
 </picture>
 
-I build enterprise-grade AI systems that solve real business problems. Over three years, I've shipped generative AI platforms, retrieval-augmented generation systems processing hundreds of thousands of documents, and agentic workflows that automate critical operations. I work across the full stack—from prompt and context engineering to vector retrieval, inference optimization, and cloud-native deployment—turning LLM capability into measurable impact: faster information access, reduced manual effort, and lower operational costs.
+I build production AI systems that solve real enterprise problems. Over three years, I've shipped generative AI platforms, RAG systems processing hundreds of thousands of documents, and agentic workflows that automate critical business processes. I work across the full stack—from prompt engineering and retrieval optimization to inference serving, observability, and cost reduction—turning LLM capability into measurable business impact.
 
 ```ts
 const madhunika: Engineer = {
@@ -14,7 +14,7 @@ const madhunika: Engineer = {
   yearsShipping: 4,
   languages: ["Python", "SQL", "Java", "Go", "Bash", "Jupyter Notebook"],
   stack: ["FastAPI", "Flask", "LangChain", "LangGraph", "MLflow", "Kubeflow", "Airflow", "AWS Step Functions"],
-  focus: "Generative AI, LLM platforms, agentic workflows, and enterprise RAG at Northern Trust",
+  focus: "Generative AI, LLM platforms, and AI agents at Northern Trust",
   career: [
     { at: "Northern Trust", role: "AI Engineer", when: "Feb 2025 – Present" },
     { at: "Hexaware Technology", role: "AI/ML Engineer", when: "Jan 2022" },
@@ -26,46 +26,44 @@ const madhunika: Engineer = {
 ## `projects.map(explain)`
 
 <details>
-<summary><code>docwhisper()</code> Local semantic search over your documents, no cloud required</summary>
+<summary><code>docwhisper()</code> Local semantic search over your own documents</summary>
 
-Index PDFs, Markdown, and text files, then search and query them in plain English entirely offline. No server, no API key, no external dependencies.
-
-</details>
-
-<details>
-<summary><code>keeper()</code> Kubernetes operator for application-consistent PVC backups</summary>
-
-A Go-based operator orchestrating scheduled backups of Kubernetes persistent volumes with CSI snapshots and file-copy drivers, retention policies, S3 storage, and restore workflows.
+Index a folder of PDFs, Markdown, or text files and search them in plain English with no cloud, server, or API key required.
 
 </details>
 
 <details>
-<summary><code>minirun()</code> OCI container runtime from scratch in Go</summary>
+<summary><code>agentguard()</code> Permission engine for LLM agent tool calls</summary>
 
-A minimal Linux container runtime built with namespaces, cgroup v2, overlayfs, pivot_root, capabilities, and a self-written seccomp BPF compiler. Implements the OCI runtime spec without external dependencies.
-
-</details>
-
-<details>
-<summary><code>swimring()</code> SWIM gossip membership protocol with consistent hashing</summary>
-
-A from-scratch Go implementation of SWIM with Lifeguard, a consistent-hash ring, and quorum-replicated cache. Runs over UDP or a deterministic network simulator for testing failure scenarios.
+Capability-based access control for agents with YAML policies, argument constraints, taint tracking, human approvals, and a hash-chained audit log. Prevents unauthorized or dangerous tool execution.
 
 </details>
 
 <details>
-<summary><code>purgedcv()</code> Walk-forward cross-validation that detects data leakage in time series</summary>
+<summary><code>modelcanary()</code> Progressive delivery for ML models</summary>
 
-Purged and embargoed cross-validation for time series models that quantifies how much backtested skill came from leakage, using a known-zero-signal control series.
+A FastAPI gateway serving ONNX models in shadow then canary, with sequential statistical tests deciding automatic promotion or rollback.
 
 </details>
 
 <details>
-<summary><code>ecommerceRevenueIntelligence()</code> Transaction analysis across 38 countries</summary>
+<summary><code>judgeaudit()</code> Audit LLM judges for bias and agreement</summary>
 
-Analyzed **541,909** transactions to evaluate revenue trends, geographic performance, and customer behavior. Identified **89.9%** UK revenue concentration and **4.8×** higher average order value in Netherlands, translating findings into business recommendations.
+Analyzes LLM judges for systematic bias and human-label agreement, then recalculates release win rates with answer lengths equalized.
 
-- **Stack:** Python, SQL, SQLite, Pandas, Matplotlib, Seaborn
+</details>
+
+<details>
+<summary><code>manifestfix()</code> Extract and repair freight manifest data</summary>
+
+Uses an LLM to extract manifest data from documents, validates it against business rules, and repairs violations before human review.
+
+</details>
+
+<details>
+<summary><code>stalefact()</code> Evaluate LLM conversation-memory strategies</summary>
+
+A Python evaluation toolkit comparing how different conversation-memory approaches retain facts and avoid stale answers in synthetic insurance claims scenarios.
 
 </details>
 
@@ -74,17 +72,39 @@ Analyzed **541,909** transactions to evaluate revenue trends, geographic perform
 ### v2.0 · Northern Trust
 *Feb 2025 – Present*
 
-**Shipped** enterprise AI assistants and AI Copilot solutions using OpenAI APIs, LangChain, LangGraph, and FastAPI, reducing information retrieval time by **42%** across business operations. **Shipped** RAG platforms processing **250,000+** enterprise documents with vector embeddings and semantic search, improving search accuracy by **37%**. **Shipped** agentic AI workflows with function calling and tool integration, automating critical processes and reducing manual effort by **34%**. **Shipped** AIO paydown simulator as a chat interface using Python, RAG, AI agents, and n8n, serving **100+** end users. **Improved** LLM response quality through prompt and context engineering, increasing consistency by **31%** while minimizing hallucinations. **Improved** vector retrieval and inference performance, lowering response latency by **36%** and reducing token costs. **Added** AI observability and evaluation frameworks measuring retrieval effectiveness, response quality, and system reliability, reducing operational issues by **27%**.
+**Shipped** enterprise-grade AI assistants and AI Copilot solutions using OpenAI APIs, LangChain, LangGraph, and FastAPI, reducing information retrieval time by **42%** across business operations.
+
+**Built** RAG platforms processing **250,000+** enterprise documents with vector embeddings, semantic search, and contextual retrieval, improving search accuracy by **37%**.
+
+**Designed** agentic AI workflows with AI agents, function calling, and tool integration, automating critical processes and reducing manual effort by **34%**.
+
+**Launched** an AIO paydown simulator chat interface using Python, RAG, and AI agents, serving **100+** end users.
+
+**Implemented** prompt and context engineering frameworks improving LLM response consistency by **31%** while minimizing hallucinations.
+
+**Optimized** vector retrieval and inference performance, lowering response latency by **36%** and reducing token consumption costs.
+
+**Established** AI observability and evaluation frameworks measuring retrieval effectiveness, response quality, and system reliability, reducing recurring operational issues by **27%**.
 
 ### v1.0 · Hexaware Technology
 *Jan 2022 – June 2023*
 
-**Shipped** backend and AI services for Webex Contact Center agent assist, converting streaming call transcripts into summarization, intent detection, and contextual guidance for **4,000+** agents across **25+** enterprise tenants processing **2.5M** events daily. **Improved** p95 inference latency from **920 ms** to **610 ms** (**34%**) by enabling vLLM prefix caching, tuning continuous batching, adding Triton dynamic batching for embedding and reranking, and trimming retrieved context from eight chunks to four after evaluation confirmed retrieval recall held. **Shipped** offline and online evaluation pipelines gating model and retrieval changes, catching **12+** regressions before production across **1,500+** labeled scenarios. **Improved** agent guidance retrieval using pgvector HNSW search with cross-encoder reranking and Redis semantic cache (**22%** hit rate), reducing ungrounded responses by **18%**. **Shipped** vLLM and Triton Inference Server on Kubernetes GPU pools with autoscaling and alerting on latency, retrieval failures, and consumer lag.
+**Built** backend and AI services for the Webex Contact Center agent assist platform, converting streaming call transcripts into summarization, intent detection, topic classification, and contextual guidance for **4,000+** agents across **25+** enterprise tenants.
+
+**Engineered** distributed Python and FastAPI services processing **2.5M** conversation and workflow events daily with idempotent handlers, bounded retries, and backpressure.
+
+**Reduced** p95 inference latency from **920 ms to 610 ms** (**34%**).
+
+**Built** offline and online evaluation pipelines catching **12+** regressions before production across **1,500+** labeled scenarios.
+
+**Designed** agent guidance retrieval using pgvector HNSW search, cross-encoder reranking, and per-tenant Redis semantic cache with **22%** hit rate, reducing ungrounded responses by **18%**.
+
+**Deployed** vLLM and Triton Inference Server on Kubernetes GPU node pools with autoscaling and comprehensive alerting on latency, retrieval failures, and consumer lag.
 
 ## `npm ls --depth=0`
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,java,go,bash,css,js,fastapi,flask,githubactions,jenkins,docker,kubernetes,git,linux,aws,azure&theme=dark&perline=8" alt="py, java, go, bash, css, js, fastapi, flask, githubactions, jenkins, docker, kubernetes, git, linux, aws, azure" />
+  <img src="https://skillicons.dev/icons?i=py,java,go,bash,css,js,powershell,fastapi,flask,githubactions,jenkins,docker,kubernetes,git,linux,aws&theme=dark&perline=8" alt="py, java, go, bash, css, js, powershell, fastapi, flask, githubactions, jenkins, docker, kubernetes, git, linux, aws" />
 </p>
 
 ## `contact()`
@@ -93,8 +113,9 @@ Analyzed **541,909** transactions to evaluate revenue trends, geographic perform
 
 ## Projects
 
-- [purgedcv](https://github.com/Danammadhunika/purgedcv) — Purged, embargoed walk-forward cross-validation for time series that reports how much of a model's backtested skill was leakage, using a known-zero-signal…
 - [docwhisper](https://github.com/Danammadhunika/docwhisper) — Local semantic search over your own documents. Index a folder of PDFs / Markdown / text, search it in plain English, ask it questions — no cloud, no server, no…
-- [keeper](https://github.com/Danammadhunika/keeper) — A Kubernetes operator in Go for scheduled, application-consistent backups of PVC workloads, with CSI snapshot and file-copy drivers, retention policies, S3…
-- [swimring](https://github.com/Danammadhunika/swimring) — A from-scratch Go implementation of SWIM gossip membership with Lifeguard, a consistent-hash ring and a quorum-replicated cache, runnable over UDP or a…
-- [minirun](https://github.com/Danammadhunika/minirun) — A minimal OCI-style Linux container runtime in Go that builds containers from namespaces, cgroup v2, overlayfs, pivot_root, capabilities and a self-written…
+- [judgeaudit](https://github.com/Danammadhunika/judgeaudit) — A Python tool for ML teams that audits LLM judges for bias and human-label agreement, then recalculates release win rates with answer lengths equalised.
+- [agentguard](https://github.com/Danammadhunika/agentguard) — Capability-based permission engine for LLM agent tool calls, with YAML policies, argument constraints, taint tracking, human approvals, and a hash-chained…
+- [modelcanary](https://github.com/Danammadhunika/modelcanary) — Progressive delivery for ML models: a FastAPI gateway serving ONNX models in shadow then canary, with sequential tests deciding automatic promotion or rollback.
+- [manifestfix](https://github.com/Danammadhunika/manifestfix) — A Python tool for freight forwarders that extracts manifest data with an LLM, validates it, and repairs rule violations before review.
+- [stalefact](https://github.com/Danammadhunika/stalefact) — A Python evaluation toolkit for researchers and claims teams comparing LLM conversation-memory strategies on fact retention and stale answers in synthetic…
