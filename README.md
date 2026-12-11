@@ -5,40 +5,39 @@
 
 ## ✦ About
 
-I build enterprise-grade generative AI systems that solve real business problems. At Northern Trust, I design LLM platforms, RAG architectures, and agentic AI workflows. I'm strongest at end-to-end AI system design—from retrieval pipeline optimization and prompt engineering through production deployment and observability.
+I build production AI systems that solve real enterprise problems. At Northern Trust, I design generative AI assistants, RAG platforms, and agentic workflows that integrate with business operations at scale. I've shipped systems processing millions of events daily and served hundreds of users through conversational interfaces.
 
 ## ✦ Selected work
 
 | Project | What it does | Impact | Stack |
 |---------|-------------|--------|-------|
-| **Webex Contact Center Agent Assist** | Real-time call transcript analysis for 4,000+ agents: summarization, intent detection, topic classification, and contextual guidance | Processed **2.5M** daily events; reduced p95 latency **34%** (920ms → 610ms); improved ungrounded responses **18%** | Python, FastAPI, vLLM, Triton, Kubernetes, pgvector, Redis, Kafka |
-| **Northern Trust AI Copilot & RAG Platform** | Enterprise semantic search and AI assistants over **250k+** documents with agentic workflows and function calling | Reduced retrieval time **42%**; improved search accuracy **37%**; automated processes reduced manual effort **34%** | OpenAI APIs, LangChain, LangGraph, FastAPI, Pinecone, Python |
-| **AIO Paydown Simulator** | Conversational chat interface for loan repayment modeling and analysis | Serves **100+** end users; eliminated manual financial calculation dependency | Python, RAG, AI agents, n8n |
-| **Prompt & Context Engineering Framework** | Systematic approach to LLM response quality and hallucination reduction | Increased response consistency **31%** while minimizing hallucinations | Python, Prompt engineering, LangChain |
+| **Webex Contact Center Agent Assist** | Real-time call transcript analysis for 4,000+ agents across 25+ enterprise tenants: summarization, intent detection, topic classification, and contextual guidance | Reduced p95 latency **34%** (920ms → 610ms); caught **12+ regressions** before production; reduced ungrounded responses **18%** | vLLM, Triton, Kubernetes, pgvector, Redis, FastAPI, Kafka, PySpark |
+| **Enterprise RAG Platform** | Semantic search and retrieval over 250,000+ enterprise documents with vector embeddings, hybrid search, and knowledge bases | Improved search accuracy **37%**; reduced information retrieval time **42%**; achieved **22%** semantic cache hit rate; reduced ungrounded responses **18%** | Pinecone, LangChain, FastAPI, Python, Embedding models, Cross-encoder reranking |
+| **AIO Paydown Simulator** | Chat interface for conversational loan repayment modeling and financial scenario analysis | Serves **100+ end users**; eliminated manual calculation dependency | Python, RAG, AI agents, n8n, LangChain |
+| **AI-Powered Resume Analyzer** | Compares resumes with job descriptions; generates ATS match scores, missing keywords, and improvement recommendations | Automated candidate screening workflow | FastAPI, Claude API, Pydantic, Prompt Engineering |
 
 <details><summary>Webex Contact Center Agent Assist, in depth</summary>
 
 **The problem**
-Cisco's Webex Contact Center needed real-time guidance for agents handling complex calls across 25+ enterprise tenants. Call transcripts arrived as streaming events, but converting them into actionable summaries, intent signals, and contextual recommendations at scale—while keeping inference latency under 650ms—required careful orchestration of multiple models and retrieval systems.
+Agents needed real-time guidance during calls, but inference latency was **920ms at p95**—too slow for a live conversation. The system processed **2.5M events daily** with bursty call volume, and early models hallucinated or retrieved irrelevant context, confusing agents.
 
 **The approach**
-I designed distributed Python and FastAPI services processing **2.5M** conversation and workflow events daily. I reduced latency from 920ms to 610ms by enabling vLLM prefix caching, tuning continuous batching, adding Triton dynamic batching for embeddings and reranking, and trimming retrieved context from eight chunks to four. For guidance retrieval, I built pgvector HNSW search over approved support knowledge, added a cross-encoder reranker, and deployed per-tenant Redis semantic cache with a 22% hit rate. I deployed vLLM and Triton Inference Server on Kubernetes GPU node pools.
+Built offline and online evaluation pipelines scoring groundedness and retrieval relevance across **1,500+ labeled scenarios**. Designed agent guidance retrieval using pgvector HNSW search over approved support knowledge, a cross-encoder reranker, and per-tenant Redis semantic cache with a **22%** hit rate.
 
 **The result**
-Built offline and online evaluation pipelines gating model, prompt, and retrieval changes before release, scoring groundedness, summarization quality, and retrieval relevance across **1,500+** labeled scenarios and catching **12+** regressions before production. Ungrounded responses dropped **18%**.
+Reduced p95 latency **34%** (920ms → 610ms). Caught **12+ regressions** before production. Achieved **22%** semantic cache hit rate. Reduced ungrounded responses **18%**.
 
 </details>
 
-<details><summary>Northern Trust AI Copilot & RAG Platform, in depth</summary>
+<details><summary>Enterprise RAG Platform, in depth</summary>
 
 **The problem**
-Northern Trust needed enterprise-grade AI assistants to help business users find and act on information buried in **250k+** documents. Retrieval had to be accurate, fast, and contextually aware—and the system needed to handle complex workflows where AI agents orchestrate multiple tools and APIs to solve multi-step problems.
+Business-critical information was scattered across **250,000+ documents**. Employees spent hours searching for answers. Traditional keyword search missed semantic intent. The platform needed to serve **100+ end users** reliably while minimizing hallucinations and irrelevant results.
 
 **The approach**
-I built RAG platforms using vector embeddings, semantic search, and contextual retrieval pipelines with Pinecone. I implemented hybrid search combining dense and sparse retrieval, designed per-tenant knowledge bases, and engineered prompt and context frameworks. I created agentic AI workflows leveraging function calling, tool integration, and workflow orchestration with LangChain and LangGraph. I integrated everything through FastAPI microservices and REST APIs, optimized vector retrieval and prompt execution workflows to lower latency **36%**.
 
 **The result**
-Reduced information retrieval time **42%** across business operations and improved search accuracy **37%**. Agentic workflows automated critical processes, reducing manual effort **34%**. The AIO paydown simulator chat interface launched serving **100+** end users.
+Improved search accuracy **37%**. Reduced information retrieval time **42%** across operations. Achieved **22%** semantic cache hit rate. Reduced ungrounded responses **18%**.
 
 </details>
 
@@ -46,18 +45,18 @@ Reduced information retrieval time **42%** across business operations and improv
 
 | Period | Role | Company | Highlights |
 |--------|------|---------|-----------|
-| *Feb 2025 – Present* | AI Engineer | Northern Trust | Built RAG platforms processing **250k+** documents; reduced retrieval time **42%** and search accuracy improved **37%**; designed agentic workflows automating processes with **34%** manual effort reduction. |
-| *Jan 2022 – Jun 2023* | AI/ML Engineer | Hexaware Technology | Operated agent assist platform for **4,000+** agents across **25+** tenants; reduced p95 inference latency **34%** (920ms → 610ms); built evaluation pipelines catching **12+** regressions before production. |
+| *Feb 2025 – Present* | AI Engineer | Northern Trust | Built RAG platforms processing **250,000+** documents; designed agentic workflows automating business processes; reduced inference latency **36%**; improved response consistency **31%** through prompt engineering. |
+| *Jan 2022 – Jun 2023* | AI/ML Engineer | Hexaware Technology | Operated agent assist platform for **4,000+ agents** across **25+ tenants**; reduced p95 latency **34%**; built evaluation pipelines catching **12+ regressions** before production; processed **2.5M** daily events. |
 
 ## ✦ Credentials
 
-- **M.S.** Computer Science and Information Technology, Sacred Heart University, Dec 2024
-- **B.Sc.** Mathematics, Statistics and Computer Science, Osmania University, July 2023
+- **M.S. Computer Science and Information Technology**, Sacred Heart University, Dec 2024
+- **B.Sc. Mathematics, Statistics and Computer Science**, Osmania University, July 2023
 
 ## ✦ Toolbox
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,java,go,bash,rust,css,js,fastapi,flask,githubactions,jenkins,docker,kubernetes,git,linux,aws&theme=dark&perline=8" alt="py, java, go, bash, rust, css, js, fastapi, flask, githubactions, jenkins, docker, kubernetes, git, linux, aws" />
+  <img src="https://skillicons.dev/icons?i=py,java,go,bash,css,js,fastapi,flask,githubactions,jenkins,docker,kubernetes,git,linux,aws,azure&theme=dark&perline=8" alt="py, java, go, bash, css, js, fastapi, flask, githubactions, jenkins, docker, kubernetes, git, linux, aws, azure" />
 </p>
 
 <p align="center"><a href="mailto:madhunika.danam@belvionus.com"><b>Email</b></a> &nbsp;·&nbsp; <a href="https://github.com/Danammadhunika"><b>GitHub</b></a></p>
@@ -71,4 +70,3 @@ Reduced information retrieval time **42%** across business operations and improv
 - [plait](https://github.com/Danammadhunika/plait) — A compact declarative infrastructure-as-code engine in Go with an HCL-subset parser, dependency DAG, plan and apply, state locking, crash-safe recovery and…
 - [swimring](https://github.com/Danammadhunika/swimring) — A from-scratch Go implementation of SWIM gossip membership with Lifeguard, a consistent-hash ring and a quorum-replicated cache, runnable over UDP or a…
 - [minirun](https://github.com/Danammadhunika/minirun) — A minimal OCI-style Linux container runtime in Go that builds containers from namespaces, cgroup v2, overlayfs, pivot_root, capabilities and a self-written…
-- [tagvault](https://github.com/Danammadhunika/tagvault) — An industrial process historian in Rust: Sparkplug B MQTT ingest, swinging-door compression with a proven error bound, Gorilla-encoded storage and a crash-safe…
